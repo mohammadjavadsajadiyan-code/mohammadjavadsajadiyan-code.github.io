@@ -42,18 +42,21 @@
   --panel-2: #18202a; /* رنگ دوم کارت‌های تیره */
   --cream: #f5f1e8; /* کرم روشن (متن روی پس‌زمینه تیره) */
   --paper: #fbf8f1; /* پس‌زمینه بخش‌های روشن */
-  --gold: #d9a62e; /* طلایی اصلی */
-  --gold-2: #f2cf6b; /* طلایی روشن (هایلایت) */
-  --gold-soft: rgba(217, 166, 46, 0.12); /* طلایی خیلی کم‌رنگ برای پس‌زمینه */
+  --gold: #008ADE; /* طلایی اصلی */
+  --gold-2: #37B3FF; /* طلایی روشن (هایلایت) */
+  --gold-soft: rgba(217, 166, 46, 0.12); /* طلایی خیلی کم‌رنگ برای 
+  پس‌زمینه */
+  --blue-white: #9bf6ff;
   --text: #151a20; /* رنگ متن روی پس‌زمینه روشن */
   --muted: #66707d; /* متن خاکستری کم‌رنگ (روی روشن) */
-  --muted-dark: #97a2ae; /* متن خاکستری کم‌رنگ (روی تیره) */
+  --muted-dark: #9bf6ff; /* متن خاکستری کم‌رنگ (روی تیره) */
   --line: rgba(255, 255, 255, 0.09); /* خط جداکننده روی تیره */
   --line-dark: rgba(11, 14, 18, 0.1); /* خط جداکننده روی روشن */
   --container: 1180px; /* حداکثر عرض محتوا */
   --radius: 22px; /* گردی گوشه‌های کارت‌ها */
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.18); /* سایه‌ی کارت‌ها */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* منحنی حرکت انیمیشن‌ها (نرم) */
+  --ws: #f5f5f5;
 }
 
 /* ---------- تنظیمات پایه ---------- */
@@ -62,6 +65,7 @@
 * {
   box-sizing: border-box;
 }
+
 
 /* صفحه‌ی اصلی: اسکرول نرم و فاصله‌ی لنگرها از بالای صفحه */
 html {
@@ -128,21 +132,6 @@ button {
   ); /* بیشترین حالت: ۱۱۸۰px یا ۴۸px کمتر از صفحه */
   margin-inline: auto; /* وسط‌چین کردن */
 }
-
-/* لینک «رفتن به محتوای اصلی»: فقط برای کاربران کیبوردی، بیرون صفحه پنهان است */
-.skip-link {
-  position: fixed;
-  top: -80px; /* بالای صفحه، مخفی */
-  inset-inline-start: 16px;
-  z-index: 200;
-  padding: 10px 18px;
-  border-radius: 10px;
-  background: var(--gold);
-  color: var(--ink);
-  font-weight: 700;
-  transition: top 0.25s var(--ease);
-}
-
 /* وقتی با کیبورد روی لینک برویم، می‌آید داخل صفحه */
 .skip-link:focus {
   top: 16px;
@@ -426,12 +415,12 @@ button {
 .btn-gold {
   background: linear-gradient(135deg, var(--gold-2), var(--gold));
   color: #171207;
-  box-shadow: 0 12px 30px rgba(217, 166, 46, 0.22);
+  box-shadow: 0 12px 150px var(--muted-dark);
 }
 
 /* سایه‌ی دکمه‌ی طلایی در هاور بیشتر می‌شود */
 .btn-gold:hover {
-  box-shadow: 0 16px 38px rgba(217, 166, 46, 0.32);
+  box-shadow: 5px 5px 150px var(--gold-2);
 }
 
 /* دکمه‌ی شیشه‌ای (روی پس‌زمینه تیره) */
@@ -631,7 +620,7 @@ button {
   font-size: 1.65rem;
   font-weight: 800;
   line-height: 1.25;
-  color: var(--gold-2);
+  color: var(--paper);
 }
 
 /* توضیح زیر عدد آمار */
@@ -684,7 +673,7 @@ button {
 .marquee {
   overflow: hidden;
   background: linear-gradient(
-    90deg,
+    20deg,
     var(--gold),
     var(--gold-2) 50%,
     var(--gold)
@@ -738,13 +727,13 @@ button {
 
 /* بخش با پس‌زمینه‌ی روشن */
 .section-light {
-  background: var(--paper);
+  background: var(--ws);
   color: var(--text);
 }
 
 /* بخش با پس‌زمینه‌ی کرم */
 .section-cream {
-  background: var(--cream);
+  background: var(--ws);
   color: var(--text);
 }
 
@@ -769,7 +758,7 @@ button {
   margin-bottom: 14px;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #9a6d0e; /* طلایی تیره برای خوانایی روی پس‌زمینه روشن */
+  color: #008B8B; /* طلایی تیره برای خوانایی روی پس‌زمینه روشن */
 }
 
 /* خط کوچک قبل از برچسب */
@@ -832,7 +821,7 @@ button {
 /* هاور کارت محصول: کمی بالا می‌آید و سایه می‌گیرد */
 .product-card:hover {
   transform: translateY(-6px);
-  border-color: rgba(217, 166, 46, 0.55);
+  border-color: var(--gold);
   box-shadow: 0 24px 50px rgba(11, 14, 18, 0.12);
 }
 
@@ -868,7 +857,7 @@ button {
   padding: 4px 12px;
   border-radius: 999px;
   background: var(--ink);
-  color: var(--gold-2);
+  color: var(--cream);
   font-size: 0.7rem;
   font-weight: 700;
 }
@@ -906,7 +895,7 @@ button {
   padding-top: 12px;
   font-size: 0.81rem;
   font-weight: 700;
-  color: #9a6d0e;
+  color: red;
   transition:
     color 0.25s,
     gap 0.25s;
@@ -915,7 +904,7 @@ button {
 /* هاور لینک: فلش کمی جلو می‌رود */
 .product-link:hover {
   gap: 10px;
-  color: #6f4e07;
+  color: darkred;
 }
 
 /* پایین بخش محصولات (دکمه‌ی کاتالوگ) */
@@ -943,7 +932,7 @@ button {
   min-height: 214px;
   overflow: hidden;
   padding: 26px 24px 24px;
-  border: 1px solid var(--line);
+  border: 1px solid #2b2b2b;
   border-radius: 18px;
   background: linear-gradient(160deg, var(--panel), #0c1117);
   transition:
@@ -973,7 +962,7 @@ button {
 /* هاور کارت دسته‌بندی */
 .category-card:hover {
   transform: translateY(-5px);
-  border-color: rgba(217, 166, 46, 0.5);
+  border-color: var(--gold);
   background: linear-gradient(160deg, #17202b, #0c1117);
 }
 
@@ -1028,14 +1017,14 @@ button {
   margin: 0;
   font-size: 0.79rem;
   line-height: 1.8;
-  color: var(--muted-dark);
+  color: #37B3FF;
 }
 
 /* فلش پایین کارت */
 .category-arrow {
   margin-top: auto; /* چسبیده به پایین کارت */
   font-size: 1.05rem;
-  color: var(--gold);
+  color: var(--muted-dark);
   transition: transform 0.3s var(--ease);
 }
 
@@ -1178,14 +1167,14 @@ button {
   height: 11px;
   border-radius: 50%;
   background: var(--gold);
-  box-shadow: 0 0 0 4px rgba(217, 166, 46, 0.18);
+  box-shadow: 0 0 0 4px rgba(2, 152, 227, 0.18);
 }
 
 /* سال در خط زمان */
 .timeline span {
   font-size: 0.71rem;
   font-weight: 800;
-  color: #9a6d0e;
+  color: #005f73;
 }
 
 /* عنوان مرحله */
@@ -1243,7 +1232,7 @@ button {
 /* هاور کارت کیفیت */
 .quality-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(217, 166, 46, 0.4);
+  border-color: var(--gold);
   background: rgba(255, 255, 255, 0.05);
 }
 
@@ -1519,7 +1508,7 @@ button {
   align-items: flex-start;
   gap: 16px;
   padding: 28px;
-  border: 1px solid var(--line-dark);
+  border: 1px solid var(--ws);
   border-radius: 18px;
   background: #fff;
   transition:
@@ -1531,7 +1520,7 @@ button {
 /* هاور کارت تماس */
 .contact-card:hover {
   transform: translateY(-4px);
-  border-color: rgba(217, 166, 46, 0.5);
+  border-color: var(--gold);
   box-shadow: 0 20px 44px rgba(11, 14, 18, 0.09);
 }
 
@@ -1544,7 +1533,7 @@ button {
   height: 44px;
   border-radius: 12px;
   background: rgba(217, 166, 46, 0.1);
-  color: #9a6d0e;
+  color: darkblue;
 }
 
 /* اندازه‌ی آیکون svg داخل کارت تماس */
@@ -1564,19 +1553,18 @@ button {
 .contact-card p {
   margin: 0 0 8px;
   font-size: 0.84rem;
-  color: var(--muted);
 }
 
 /* لینک‌های کارت تماس (تلفن و...) */
 .contact-card a {
   font-size: 0.8rem;
   font-weight: 700;
-  color: #9a6d0e;
   transition: color 0.25s;
+  color: blue;
 }
 
 .contact-card a:hover {
-  color: #6f4e07;
+  text-decoration: underline;
 }
 
 /* چند شماره تلفن زیر هم */
@@ -1715,7 +1703,7 @@ button {
 /* دکمه‌ی شناور طلایی (تماس تلفنی) */
 .fab a.gold {
   border: 0;
-  background: linear-gradient(135deg, var(--gold-2), var(--gold));
+  background: linear-gradient(135deg, var(--blue-white),darkblue);
   color: #171207;
 }
 
@@ -1798,7 +1786,7 @@ button {
 /* هاور دکمه‌ها: طلایی می‌شوند */
 .lb-close:hover,
 .lb-nav:hover {
-  background: rgba(217, 166, 46, 0.9);
+  background: var(--gold);
   color: #171207;
   border-color: transparent;
 }
@@ -1967,7 +1955,9 @@ button {
     grid-template-columns: 1fr;
   }
 }
-
+.my-name{
+  color: #ffff;
+}
 /* عرض حداکثر ۷۶۰ پیکسل: پنهان شدن نوار بالا و تنظیم هیرو */
 @media (max-width: 760px) {
   /* نوار بالای سایت در موبایل مخفی می‌شود (چون هدر از همان اول بالاست) */
