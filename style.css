@@ -1019,7 +1019,7 @@ button {
   margin: 0;
   font-size: 0.79rem;
   line-height: 1.8;
-  color: #37B3FF;
+  color: var(--blue-2);
 }
 
 /* فلش پایین کارت */
@@ -1248,7 +1248,7 @@ button {
   border: 1px solid rgba(217, 166, 46, 0.24);
   border-radius: 14px;
   background: rgba(217, 166, 46, 0.09);
-  color: var(--blue-2);
+  color: #ffc300;
 }
 
 /* اندازه‌ی آیکون‌های svg داخل کارت کیفیت */
