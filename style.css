@@ -826,7 +826,7 @@ button {
 }
 
 .product-color{
-  background: linear-gradient(125deg ,darkblue ,blue ,whitesmoke)  ;
+  background: linear-gradient(125deg ,rgb(10, 10, 166) ,rgb(37, 108, 223) ,whitesmoke)  ;
 }
 /* کادر تصویر محصول */
 .product-media {
@@ -1957,8 +1957,11 @@ button {
     grid-template-columns: 1fr;
   }
 }
-.my-name{
+.my-name , .my-name-a{
   color: #ffff;
+}
+.my-name-a:hover{
+  text-decoration: underline;
 }
 /* عرض حداکثر ۷۶۰ پیکسل: پنهان شدن نوار بالا و تنظیم هیرو */
 @media (max-width: 760px) {
