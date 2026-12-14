@@ -1,20 +1,11 @@
-/* ============================================================
-   استایل سایت صنایع اتصالات شیبا
-   هر بخش با کامنت فارسی توضیح داده شده است.
-  ==============================================================*/
-
-/*فونت‌ها*/
-
-/* وزن معمولی (۴۰۰): برای متن‌های عادی */
 @font-face {
   font-family: "Vazirmatn";
   src: url("assets/vazirmatn-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
-  font-display: swap; /* تا آماده شدن فونت، متن با فونت جایگزین دیده می‌شود */
+  font-display: swap; 
 }
 
-/* وزن نیمه‌ضخیم (۶۰۰): برای زیرعنوان‌ها */
 @font-face {
   font-family: "Vazirmatn";
   src: url("assets/vazirmatn-semibold.woff2") format("woff2");
@@ -22,8 +13,6 @@
   font-style: normal;
   font-display: swap;
 }
-
-/* وزن خیلی ضخیم (۸۰۰): برای تیترها */
 @font-face {
   font-family: "Vazirmatn";
   src: url("assets/vazirmatn-extrabold.woff2") format("woff2");
@@ -31,122 +20,90 @@
   font-style: normal;
   font-display: swap;
 }
-
-/* ---------- متغیرهای رنگ و اندازه ---------- */
-/* این‌ها «متغیر» هستند؛ یک‌بار تعریف می‌شوند و همه‌جا با var() استفاده می‌شوند */
-
 :root {
-  --ink: #080b0f; /* مشکی اصلی سایت */
-  --ink-2: #0c1117; /* مشکی کمی روشن‌تر */
-  --panel: #131a22; /* رنگ کارت‌های تیره */
-  --panel-2: #18202a; /* رنگ دوم کارت‌های تیره */
-  --cream: #f5f1e8; /* کرم روشن (متن روی پس‌زمینه تیره) */
-  --paper: #fbf8f1; /* پس‌زمینه بخش‌های روشن */
-  --blue: #008ADE; /* طلایی اصلی */
-  --blue-2: #37B3FF; /* طلایی روشن (هایلایت) */
-  --gold-soft: rgba(217, 166, 46, 0.12); /* طلایی خیلی کم‌رنگ برای 
-  پس‌زمینه */
+  --ink: #080b0f; 
+  --ink-2: #0c1117; 
+  --panel: #131a22; 
+  --panel-2: #18202a; 
+  --cream: #f5f1e8; 
+  --paper: #fbf8f1; 
+  --blue: #008ADE; 
+  --blue-2: #37B3FF; 
   --blue-white: #9bf6ff;
-  --text: #151a20; /* رنگ متن روی پس‌زمینه روشن */
-  --muted: #66707d; /* متن خاکستری کم‌رنگ (روی روشن) */
-  --muted-dark: #9bf6ff; /* متن خاکستری کم‌رنگ (روی تیره) */
-  --line: rgba(255, 255, 255, 0.09); /* خط جداکننده روی تیره */
-  --line-dark: rgba(11, 14, 18, 0.1); /* خط جداکننده روی روشن */
-  --container: 1180px; /* حداکثر عرض محتوا */
-  --radius: 22px; /* گردی گوشه‌های کارت‌ها */
-  --shadow: 0 24px 60px rgba(0, 0, 0, 0.18); /* سایه‌ی کارت‌ها */
-  --ease: cubic-bezier(0.22, 0.61, 0.36, 1); /* منحنی حرکت انیمیشن‌ها (نرم) */
+  --text: #151a20; 
+  --muted: #66707d; 
+  --muted-dark: #9bf6ff; 
+  --line: rgba(255, 255, 255, 0.09); 
+  --line-dark: rgba(11, 14, 18, 0.1);
+  --container: 1180px; 
+  --radius: 22px; 
+  --shadow: 0 24px 60px rgba(0, 0, 0, 0.18); 
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --ws: #f5f5f5;
 }
-
-/* ---------- تنظیمات پایه ---------- */
-
-/* همه‌ی عناصر: اندازه‌ی جعبه شامل padding و border هم حساب شود */
 * {
   box-sizing: border-box;
 }
 
-
-/* صفحه‌ی اصلی: اسکرول نرم و فاصله‌ی لنگرها از بالای صفحه */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px; /* وقتی روی لینک بخش‌ها کلیک می‌شود، هدر روی محتوا نیفتد */
+  scroll-padding-top: 96px; 
 }
 
-/* بدنه‌ی سایت: فونت، رنگ و پس‌زمینه‌ی کلی */
 body {
   margin: 0;
   font-family:
-    "Vazirmatn", Tahoma, Arial, sans-serif; /* فونت اصلی و جایگزین‌ها */
+    "Vazirmatn", Tahoma, Arial, sans-serif; 
   font-size: 16px;
-  line-height: 1.9; /* فاصله‌ی خطوط */
+  line-height: 1.9; 
   color: var(--cream);
   background: var(--ink);
-  -webkit-font-smoothing: antialiased; /* نرم‌تر شدن فونت در مرورگرهای وب‌کیت */
+  -webkit-font-smoothing: antialiased; 
   text-rendering: optimizeLegibility;
-
-  /* نام تایم‌لاین سنتینل را در کل صفحه قابل استفاده می‌کند
-     تا هدر بتواند بفهمد کِی به بالای صفحه چسبیده است */
   timeline-scope: --header-stick;
 }
 .topicon{
   border-radius: 50%;
 }
-/* همه‌ی تصاویر: بلوکی باشند و از عرض والد بیرون نزنند */
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-
-/* همه‌ی لینک‌ها: رنگ ارثی و بدون خط زیر */
 a {
   color: inherit;
   text-decoration: none;
 }
-
-/* دکمه‌ها هم فونت و رنگ خودشان را از والد بگیرند (نه فونت پیش‌فرض مرورگر) */
 button {
   font: inherit;
   color: inherit;
 }
-
-/* رنگ متن انتخابی (وقتی کاربر با موس متن را انتخاب می‌کند) */
 ::selection {
   background: var(--blue);
   color: var(--ink);
 }
-
-/* حالت فوکوس (وقتی با کیبورد روی عنصر می‌رویم): کادر طلایی واضح برای دسترس‌پذیری */
 :focus-visible {
   outline: 2px solid var(--blue-2);
   outline-offset: 3px;
   border-radius: 6px;
 }
-
-/* کانتینر: محتوا را وسط صفحه می‌گذارد و حداکثر عرض می‌دهد */
 .container {
   width: min(
     var(--container),
     calc(100% - 48px)
-  ); /* بیشترین حالت: ۱۱۸۰px یا ۴۸px کمتر از صفحه */
-  margin-inline: auto; /* وسط‌چین کردن */
+  );
+  margin-inline: auto;
 }
-/* وقتی با کیبورد روی لینک برویم، می‌آید داخل صفحه */
 .skip-link:focus {
   top: 16px;
 }
-
-/* ---------- نوار بالای سایت (Topbar) ---------- */
-
 .topbar {
-  background: #04070a; /* تیره‌تر از هدر */
+  background: #04070a; 
   border-bottom: 1px solid var(--line);
   font-size: 0.76rem;
   color: var(--muted-dark);
 }
 
-/* چیدمان داخلی نوار بالا: تلفن/تلگرام سمت شروع، نوشته سمت پایان */
 .topbar-inner {
   display: flex;
   align-items: center;
@@ -154,16 +111,12 @@ button {
   gap: 18px;
   padding-block: 8px;
 }
-
-/* گروه تلفن و تلگرام */
 .topbar-contact {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 12px;
 }
-
-/* لینک‌های داخل نوار بالا: تغییر رنگ نرم هنگام هاور */
 .topbar-contact a {
   transition: color 0.25s;
 }
@@ -172,7 +125,6 @@ button {
   color: var(--blue-2);
 }
 
-/* نقطه‌ی طلایی کوچک جداکننده */
 .topbar .dot {
   width: 4px;
   height: 4px;
@@ -181,58 +133,42 @@ button {
   opacity: 0.8;
 }
 
-/* نوشته‌ی «تولیدکننده لوازم بهداشتی...» */
 .topbar-badge {
   margin: 0;
   color: var(--muted-dark);
 }
-
-/* ---------- هدر سایت + سنتینل (تشخیص چسبیدن، بدون جاوااسکریپت) ---------- */
-
-/* سنتینل: همان ۱ پیکسل نامرئی که در HTML قبل از هدر گذاشتیم.
-   این عنصر یک «تایم‌لاین اسکرول» می‌سازد تا CSS بفهمد
-   هدر دقیقاً کِی به بالای صفحه می‌چسبد.
-   (قبلاً این کار با جاوااسکریپت و کلاس is-scrolled انجام می‌شد و حذف شد) */
 .header-sentinel {
   display: block;
-  height: 1px; /* فقط ۱ پیکسل ارتفاع دارد */
-  margin-top: -1px; /* همان ۱ پیکسل را به بالا می‌کشد؛ پس هیچ فضایی در صفحه اشغال نمی‌کند */
-  opacity: 0; /* نامرئی است */
-  pointer-events: none; /* جلوی کلیک کاربر را نمی‌گیرد */
-  view-timeline: --header-stick block; /* تایم‌لاین اسکرول با نام header-stick در جهت عمودی */
-  view-timeline-inset: 0; /* مهم: scroll-padding بالای صفحه (۹۶px) را روی این تایم‌لاین اثر ندهد */
+  height: 1px; 
+  margin-top: -1px; 
+  opacity: 0; 
+  pointer-events: none; 
+  view-timeline: --header-stick block;
+  view-timeline-inset: 0;
 }
-
-/* خود هدر سایت */
 .site-header {
-  position: sticky; /* هنگام اسکرول به بالای صفحه می‌چسبد */
-  top: 0; /* فاصله‌ی چسبیدن از بالای صفحه: صفر */
-  z-index: 100; /* بالای بقیه‌ی محتوای صفحه قرار می‌گیرد */
-  background: rgba(8, 11, 15, 0.76); /* رنگ حالت عادی: تیره و کمی شفاف */
-  backdrop-filter: blur(18px); /* پشت هدر محو (شیشه‌ای) دیده می‌شود */
-  -webkit-backdrop-filter: blur(18px); /* همین افکت برای سافاری */
-  border-bottom: 1px solid transparent; /* خط پایین در حالت عادی نامرئی */
+  position: sticky; 
+  top: 0; 
+  z-index: 100; 
+  background: rgba(8, 11, 15, 0.76); 
+  backdrop-filter: blur(18px); 
+  -webkit-backdrop-filter: blur(18px); 
+  border-bottom: 1px solid transparent; 
 }
 
-/* فقط اگر مرورگر «تایم‌لاین اسکرول» را پشتیبانی کند، این انیمیشن اجرا می‌شود.
-   مرورگرهای قدیمی همان هدر نیمه‌شفاف ساده را نشان می‌دهند و چیزی خراب نمی‌شود. */
 @supports (animation-timeline: --header-stick) {
   .site-header {
-    animation: header-stuck linear both; /* انیمیشن تغییر رنگ هدر؛ بدون مدت زمان، چون با اسکرول جلو می‌رود */
-    animation-timeline: --header-stick; /* به‌جای زمان، با موقعیت اسکرول کنترل می‌شود */
-    animation-range: exit 0% exit 100%; /* دقیقاً از لحظه‌ی چسبیدن هدر تا رد شدن سنتینل */
+    animation: header-stuck linear both; 
+    animation-timeline: --header-stick; 
+    animation-range: exit 0% exit 100%; 
   }
 }
-
-/* حالت پایانی انیمیشن هدر: تیره‌تر می‌شود و خط پایینش پیدا می‌شود */
 @keyframes header-stuck {
   to {
     background-color: rgba(6, 9, 12, 0.96);
     border-bottom-color: var(--line);
   }
 }
-
-/* چیدمان داخل هدر: لوگو شروع، منو وسط، دکمه‌ها پایان */
 .header-inner {
   position: relative;
   z-index: 2;
@@ -243,70 +179,62 @@ button {
   height: 78px;
 }
 
-/* لوگو + نام برند */
+
 .brand {
   display: flex;
   align-items: center;
   gap: 12px;
-  flex: none; /* در چیدمان فلکس، کوچک/بزرگ نشود */
+  flex: none; 
 }
 
-/* جعبه‌ی سفید پشت لوگو */
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  /* background: #fff; */
+  background: #fff;
   border-radius: 11px;
   padding: 6px 10px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 
-/* اندازه‌ی خود تصویر لوگو */
 .brand-mark img {
   height: 50px;
   border-radius: 100%;
   width: 50px;
 }
 
-/* متن کنار لوگو (نام فارسی + انگلیسی) */
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.5;
 }
 
-/* نام فارسی شرکت */
 .brand-text strong {
   font-size: 0.92rem;
   font-weight: 800;
 }
 
-/* نام انگلیسی شرکت (زیر نام فارسی) */
 .brand-text small {
   font-size: 0.58rem;
   letter-spacing: 0.16em;
   color: var(--muted-dark);
-  direction: ltr; /* این خط انگلیسی از چپ به راست است */
+  direction: ltr; 
 }
 
-/* منوی اصلی: لینک‌ها در یک ردیف */
 .nav {
   display: flex;
   align-items: center;
   gap: 26px;
 }
 
-/* هر لینک منو */
 .nav-link {
-  position: relative; /* برای اینکه خط زیر لینک دقیق جای خودش بیفتد */
+  position: relative; 
   padding-block: 6px;
   font-size: 0.88rem;
   color: #c9d1da;
   transition: color 0.25s;
-  white-space: nowrap; /* متن لینک در دو خط نشکند */
+  white-space: nowrap; 
 }
 
-/* خط طلایی زیر لینک (در حالت عادی مخفی است) */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -315,24 +243,21 @@ button {
   height: 2px;
   border-radius: 2px;
   background: var(--blue);
-  transform: scaleX(0); /* از عرض صفر شروع می‌شود */
-  transform-origin: right; /* از سمت راست باز می‌شود */
+  transform: scaleX(0); 
+  transform-origin: right;
   transition: transform 0.3s var(--ease);
 }
 
-/* لینک هاور شده یا لینک بخش فعلی: سفید شود */
 .nav-link:hover,
 .nav-link.active {
   color: #fff;
 }
 
-/* خط طلایی هاور/فعال باز شود */
 .nav-link:hover::after,
 .nav-link.active::after {
   transform: scaleX(1);
 }
 
-/* ناحیه‌ی دکمه‌های هدر (کاتالوگ) */
 .header-actions {
   display: flex;
   align-items: center;
@@ -340,9 +265,8 @@ button {
   flex: none;
 }
 
-/* دکمه‌ی همبرگری موبایل (در دسکتاپ مخفی است) */
 .menu-toggle {
-  display: none; /* فقط در حالت موبایل نمایش داده می‌شود */
+  display: none; 
   width: 44px;
   height: 44px;
   padding: 0;
@@ -356,7 +280,6 @@ button {
   gap: 5px;
 }
 
-/* سه خط داخل دکمه‌ی همبرگری */
 .menu-toggle span {
   display: block;
   width: 20px;
@@ -368,24 +291,18 @@ button {
     opacity 0.2s;
 }
 
-/* وقتی منو باز است (aria-expanded="true"): خط اول به شکل ضربدر می‌چرخد */
 .menu-toggle[aria-expanded="true"] span:nth-child(1) {
   transform: translateY(7px) rotate(45deg);
 }
 
-/* خط وسط ناپدید می‌شود */
 .menu-toggle[aria-expanded="true"] span:nth-child(2) {
   opacity: 0;
 }
 
-/* خط سوم در جهت مخالف می‌چرخد */
 .menu-toggle[aria-expanded="true"] span:nth-child(3) {
   transform: translateY(-7px) rotate(-45deg);
 }
 
-/* ---------- دکمه‌ها ---------- */
-
-/* شکل ظاهری مشترک همه‌ی دکمه‌ها */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -393,7 +310,7 @@ button {
   gap: 10px;
   padding: 14px 28px;
   border: 1px solid transparent;
-  border-radius: 999px; /* گوشه‌های کاملاً گرد (کپسولی) */
+  border-radius: 999px; 
   font-size: 0.9rem;
   font-weight: 700;
   white-space: nowrap;
@@ -406,37 +323,31 @@ button {
     box-shadow 0.3s;
 }
 
-/* هاور دکمه: کمی بالا می‌پرد */
 .btn:hover {
   transform: translateY(-2px);
 }
 
-/* دکمه‌ی طلایی */
 .btn-gold {
   background: linear-gradient(135deg, var(--blue-2), var(--blue));
   color: #171207;
   box-shadow: 0 12px 150px var(--muted-dark);
 }
 
-/* سایه‌ی دکمه‌ی طلایی در هاور بیشتر می‌شود */
 .btn-gold:hover {
   box-shadow: 5px 5px 150px var(--blue-2);
 }
 
-/* دکمه‌ی شیشه‌ای (روی پس‌زمینه تیره) */
 .btn-ghost {
   border-color: rgba(255, 255, 255, 0.24);
   background: rgba(255, 255, 255, 0.03);
   color: #fff;
 }
 
-/* هاور دکمه‌ی شیشه‌ای: کمی روشن‌تر */
 .btn-ghost:hover {
   background: rgba(255, 255, 255, 0.08);
   border-color: rgba(255, 255, 255, 0.42);
 }
 
-/* دکمه‌ی تیره (روی پس‌زمینه روشن) */
 .btn-dark {
   background: var(--ink);
   color: var(--cream);
@@ -446,7 +357,6 @@ button {
   background: #000;
 }
 
-/* دکمه‌ی خط‌دار تیره (روی پس‌زمینه روشن) */
 .btn-ghost-dark {
   border-color: rgba(10, 8, 4, 0.26);
   color: #1a1408;
@@ -457,15 +367,11 @@ button {
   border-color: rgba(10, 8, 4, 0.44);
 }
 
-/* دکمه‌ی کوچک (مثل دکمه‌ی کاتالوگ در هدر) */
 .btn-sm {
   padding: 10px 18px;
   font-size: 0.8rem;
 }
 
-/* ---------- هیرو (بخش اول صفحه) ---------- */
-
-/* بخش اصلی بالای صفحه */
 .hero {
   position: relative;
   display: flex;
@@ -474,28 +380,25 @@ button {
     640px,
     90vh,
     880px
-  ); /* حداقل ۶۴۰، ترجیحاً ۹۰٪ ارتفاع صفحه، حداکثر ۸۸۰ */
+  );
   overflow: hidden;
   background: var(--ink);
 }
 
-/* لایه‌ی تصویر پس‌زمینه */
 .hero-bg {
   position: absolute;
   inset: 0;
 }
 
-/* خود تصویر هیرو */
 .hero-bg img {
   width: 100%;
   height: 100%;
-  object-fit: cover; /* تصویر کل فضا را پر کند */
-  object-position: 38% 58%; /* نقطه‌ی تمرکز تصویر */
-  filter: brightness(0.74) saturate(1.06); /* کمی تیره‌تر و پررنگ‌تر */
-  transform: scale(1.02); /* کمی بزرگ‌تر تا لبه‌ها دیده نشود */
+  object-fit: cover;
+  object-position: 38% 58%; 
+  filter: brightness(0.74) saturate(1.06); 
+  transform: scale(1.02); 
 }
 
-/* لایه‌ی گرادیان روی تصویر تا متن خوانا شود */
 .hero-overlay {
   position: absolute;
   inset: 0;
@@ -515,21 +418,18 @@ button {
     );
 }
 
-/* ظرف محتوای هیرو */
 .hero-inner {
   position: relative;
-  z-index: 2; /* بالای لایه‌های تصویر */
+  z-index: 2; 
   display: flex;
   align-items: center;
   padding-block: 84px;
 }
 
-/* ستون متن هیرو */
 .hero-copy {
   max-width: 640px;
 }
 
-/* برچسب کوچک بالای تیتر («از ۱۳۷۰ — ساخت ایران...») */
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -540,23 +440,20 @@ button {
   color: var(--blue-2);
 }
 
-/* خط کوچک کنار برچسب */
 .eyebrow-line {
   width: 34px;
   height: 1px;
   background: var(--blue);
 }
 
-/* تیتر اصلی هیرو */
 .hero h1 {
   margin: 0 0 20px;
-  font-size: clamp(2.3rem, 5vw, 4.25rem); /* واکنش‌گرا: بین ۲.۳ تا ۴.۲۵rem */
+  font-size: clamp(2.3rem, 5vw, 4.25rem);
   line-height: 1.24;
   font-weight: 800;
   letter-spacing: -0.01em;
 }
 
-/* متن طلایی («دوام برای یک عمر»): گرادیان روی خودِ حروف */
 .text-gold {
   background: linear-gradient(120deg, var(--blue-2), var(--blue) 72%);
   -webkit-background-clip: text;
@@ -565,15 +462,13 @@ button {
   -webkit-text-fill-color: transparent;
 }
 
-/* پاراگراف توضیح زیر تیتر */
 .hero-lead {
-  max-width: 55ch; /* هر خط حداکثر ۵۵ حرف */
+  max-width: 55ch;
   margin: 0 0 32px;
   font-size: clamp(0.98rem, 1.2vw, 1.1rem);
   color: #c7cfd8;
 }
 
-/* ردیف دکمه‌های هیرو */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -581,29 +476,25 @@ button {
   margin-bottom: 46px;
 }
 
-/* ردیف آمار (۳۵+ سال، ۲۰۰+ قطعه...) */
 .hero-stats {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
   padding: 22px 0 0;
   list-style: none;
-  border-top: 1px solid var(--line); /* خط بالای آمار */
+  border-top: 1px solid var(--line);
 }
 
-/* هر آیتم آمار */
 .hero-stats li {
   position: relative;
   min-width: 122px;
   padding-inline: 26px;
 }
 
-/* اولین آیتم بدون فاصله‌ی سمت شروع */
 .hero-stats li:first-child {
   padding-inline-start: 0;
 }
 
-/* خط جداکننده‌ی عمودی بین آیتم‌های آمار */
 .hero-stats li + li::before {
   content: "";
   position: absolute;
@@ -614,7 +505,6 @@ button {
   background: var(--line);
 }
 
-/* عدد بزرگ آمار */
 .hero-stats strong {
   display: block;
   font-size: 1.65rem;
@@ -623,13 +513,11 @@ button {
   color: var(--paper);
 }
 
-/* توضیح زیر عدد آمار */
 .hero-stats span {
   font-size: 0.76rem;
   color: var(--muted-dark);
 }
 
-/* نوشته‌ی «اسکرول کنید» پایین هیرو */
 .hero-scroll {
   position: absolute;
   bottom: 24px;
@@ -641,7 +529,6 @@ button {
   color: var(--muted-dark);
 }
 
-/* خط انیمیشنی زیر نوشته‌ی اسکرول */
 .hero-scroll::after {
   content: "";
   display: block;
@@ -652,7 +539,6 @@ button {
   animation: scrollPulse 2s ease-in-out infinite;
 }
 
-/* انیمیشن ضربان خط اسکرول */
 @keyframes scrollPulse {
   0%,
   100% {
@@ -667,9 +553,6 @@ button {
   }
 }
 
-/* ---------- نوار متحرک (Marquee) ---------- */
-
-/* نوار طلایی متحرک زیر هیرو */
 .marquee {
   overflow: hidden;
   background: linear-gradient(
@@ -682,14 +565,12 @@ button {
   color: #171207;
 }
 
-/* ردیف متن‌های متحرک */
 .marquee-track {
   display: flex;
-  width: max-content; /* عرض به اندازه‌ی محتوا */
-  animation: marquee 34s linear infinite; /* حرکت بی‌پایان به چپ */
+  width: max-content;
+  animation: marquee 34s linear infinite;
 }
 
-/* هر جمله‌ی داخل نوار */
 .marquee-track > span {
   display: inline-flex;
   align-items: center;
@@ -700,57 +581,46 @@ button {
   white-space: nowrap;
 }
 
-/* ستاره‌ی جداکننده بین جمله‌ها */
 .marquee .sep {
   color: rgba(23, 18, 7, 0.35);
 }
 
-/* با هاور موس، نوار متوقف می‌شود */
 .marquee:hover .marquee-track {
   animation-play-state: paused;
 }
 
-/* انیمیشن حرکت نوار: نصف عرض جابه‌جا می‌شود تا حلقه بی‌درز شود */
 @keyframes marquee {
   to {
     transform: translateX(-50%);
   }
 }
 
-/* ---------- بخش‌های عمومی صفحه ---------- */
-
-/* هر بخش: فاصله‌ی بالا و پایین */
 .section {
   position: relative;
   padding-block: clamp(72px, 9vw, 118px);
 }
 
-/* بخش با پس‌زمینه‌ی روشن */
 .section-light {
   background: var(--ws);
   color: var(--text);
 }
 
-/* بخش با پس‌زمینه‌ی کرم */
 .section-cream {
   background: var(--ws);
   color: var(--text);
 }
 
-/* بخش با پس‌زمینه‌ی تیره */
 .section-dark {
   background: var(--ink);
   color: var(--cream);
 }
 
-/* سرِ بخش‌ها: عنوان و توضیح، وسط‌چین */
 .section-head {
   max-width: 720px;
   margin: 0 auto clamp(40px, 5vw, 62px);
   text-align: center;
 }
 
-/* برچسب کوچک بالای عنوان هر بخش */
 .section-kicker {
   display: inline-flex;
   align-items: center;
@@ -758,23 +628,21 @@ button {
   margin-bottom: 14px;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #008B8B; /* طلایی تیره برای خوانایی روی پس‌زمینه روشن */
+  color: #008B8B;
 }
 
-/* خط کوچک قبل از برچسب */
 .section-kicker::before {
   content: "";
   width: 26px;
   height: 1px;
-  background: currentColor; /* هم‌رنگ خود برچسب */
+  background: currentColor;
 }
 
-/* در بخش تیره، برچسب روشن‌تر می‌شود */
 .section-dark .section-kicker {
   color: var(--blue-2);
 }
 
-/* عنوان هر بخش (h2) */
+
 .section h2 {
   margin: 0 0 14px;
   font-size: clamp(1.7rem, 3.1vw, 2.6rem);
@@ -783,28 +651,22 @@ button {
   letter-spacing: -0.01em;
 }
 
-/* توضیح زیر عنوان بخش */
 .section-head p {
   margin: 0;
   font-size: 0.98rem;
   color: var(--muted);
 }
 
-/* توضیح در بخش تیره */
 .section-dark .section-head p {
   color: var(--muted-dark);
 }
 
-/* ---------- محصولات ---------- */
-
-/* شبکه‌ی سه‌ستونی کارت‌های محصول */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
 }
 
-/* هر کارت محصول */
 .product-card {
   display: flex;
   flex-direction: column;
@@ -818,7 +680,6 @@ button {
     border-color 0.4s;
 }
 
-/* هاور کارت محصول: کمی بالا می‌آید و سایه می‌گیرد */
 .product-card:hover {
   transform: translateY(-6px);
   border-color: var(--blue);
@@ -828,30 +689,26 @@ button {
 .product-color{
   background: linear-gradient(125deg ,rgb(21, 1, 245) ,rgb(0, 139, 253) , rgb(255 , 255 , 255));
 }
-/* کادر تصویر محصول */
 .product-media {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  aspect-ratio: 1 / 1; /* مربع */
+  aspect-ratio: 1 / 1; 
   padding: 18px;
 }
 
-/* تصویر محصول */
 .product-media img {
   width: 82%;
   height: 82%;
-  object-fit: contain; /* کل تصویر دیده شود، بدون برش */
+  object-fit: contain;
   transition: transform 0.5s var(--ease);
 }
 
-/* هاور کارت: تصویر کمی بزرگ می‌شود */
 .product-card:hover .product-media img {
   transform: scale(1.06);
 }
 
-/* برچسب کد محصول گوشه‌ی تصویر */
 .product-code {
   position: absolute;
   top: 14px;
@@ -863,8 +720,6 @@ button {
   font-size: 0.7rem;
   font-weight: 700;
 }
-
-/* بدنه‌ی کارت: نام و توضیح محصول */
 .product-body {
   display: flex;
   flex: 1;
@@ -873,7 +728,6 @@ button {
   padding: 20px 22px 24px;
 }
 
-/* نام محصول */
 .product-body h3 {
   margin: 0;
   font-size: 1.01rem;
@@ -881,19 +735,17 @@ button {
   color: var(--text);
 }
 
-/* توضیح محصول */
 .product-body p {
   margin: 0;
   font-size: 0.84rem;
   color: var(--muted);
 }
 
-/* لینک «استعلام قیمت» */
 .product-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: auto; /* چسبیدن به پایین کارت */
+  margin-top: auto; 
   padding-top: 12px;
   font-size: 0.81rem;
   font-weight: 700;
@@ -903,29 +755,23 @@ button {
     gap 0.25s;
 }
 
-/* هاور لینک: فلش کمی جلو می‌رود */
 .product-link:hover {
   gap: 10px;
   color: darkred;
 }
 
-/* پایین بخش محصولات (دکمه‌ی کاتالوگ) */
 .section-foot {
   display: flex;
   justify-content: center;
   margin-top: 42px;
 }
 
-/* ---------- دسته‌بندی‌ها ---------- */
-
-/* شبکه‌ی چهارستونی دسته‌بندی‌ها */
 .category-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 18px;
 }
 
-/* هر کارت دسته‌بندی */
 .category-card {
   position: relative;
   display: flex;
@@ -943,7 +789,6 @@ button {
     background 0.35s;
 }
 
-/* هاله‌ی طلایی محو گوشه‌ی کارت (در حالت عادی مخفی) */
 .category-card::after {
   content: "";
   position: absolute;
@@ -961,19 +806,16 @@ button {
   pointer-events: none;
 }
 
-/* هاور کارت دسته‌بندی */
 .category-card:hover {
   transform: translateY(-5px);
   border-color: var(--blue);
   background: linear-gradient(160deg, #17202b, #0c1117);
 }
 
-/* هاله در هاور دیده می‌شود */
 .category-card:hover::after {
   opacity: 1;
 }
 
-/* شماره‌ی دسته‌بندی (۰۱، ۰۲...) گوشه‌ی کارت */
 .category-index {
   position: absolute;
   top: 18px;

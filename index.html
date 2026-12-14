@@ -41,74 +41,36 @@
       crossorigin
     />
     <link rel="preload" href="assets/gallery-products.jpg" as="image" />
-    <link rel="stylesheet" href="style.css" />
-    <!-- افزودن کلاس js به تگ html قبل از اجرای بقیه‌ی کدها؛
-       انیمیشن ظاهر شدن کارت‌ها (reveal) فقط وقتی این کلاس باشد فعال می‌شود -->
+    <link rel="stylesheet" href="./css/style.css" />
     <script>
       document.documentElement.classList.add("js");
     </script>
-    <!-- فایل جاوااسکریپت اصلی؛ defer یعنی بعد از ساخت کامل HTML اجرا شود -->
     <script src="main.js" defer></script>
-
-    <!-- داده‌های ساختاریافته برای گوگل؛ به موتور جستجو می‌گوید این سایت متعلق به یک شرکت است -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "صنایع اتصالات شیبا",
-        "alternateName": "SHIBA Industrial Fittings",
-        "url": "https://www.se-shiba.com/",
-        "logo": "https://se-shiba.com/images/logotop.png",
-        "telephone": "+98-21-36624670",
-        "foundingDate": "1991",
-        "address": {
-          "@type": "PostalAddress",
-          "addressCountry": "IR",
-          "addressLocality": "تهران",
-          "streetAddress": "خیابان خاوران، خیابان مینابی، پلاک ۱۴۴"
-        },
-        "sameAs": ["https://t.me/SHIBAIndustrial"]
-      }
-    </script>
   </head>
   <body>
-    <!-- نوار باریک بالای صفحه: شماره تلفن و لینک تلگرام -->
     <div class="topbar">
       <div class="container topbar-inner">
         <div class="topbar-contact">
-          <!-- شماره تلفن قابل کلیک روی موبایل -->
           <a href="tel:+982136624670">۰۲۱-۳۶۶۲۴۶۷۰</a>
-          <!-- نقطه‌ی تزئینی جداکننده (برای صفحه‌خوان خوانده نمی‌شود) -->
           <span class="dot" aria-hidden="true"></span>
           <span class="dot" aria-hidden="true"></span>
-          <!-- لینک کانال تلگرام؛ در تب جدید باز می‌شود -->
           <a href="https://t.me/SHIBAIndustrial" target="_blank" rel="noopener"
             >تلگرام</a
           >
         </div>
-        <!-- شعار کوتاه شرکت در سمت دیگر نوار -->
         <p class="topbar-badge">
           تولیدکننده لوازم بهداشتی و ساختمانی — از ۱۳۷۰
         </p>
       </div>
     </div>
-
-    <!-- سنتینل: یک المنت نامرئی ۱ پیکسلی بین نوار بالا و هدر.
-       فقط برای این است که CSS دقیقاً بفهمد هدر کِی به بالای صفحه می‌چسبد.
-       با style.css کنترل می‌شود و هیچ چیزی در صفحه نمایش نمی‌دهد. -->
     <div class="header-sentinel" aria-hidden="true"></div>
-
-    <!-- هدر سایت: هنگام اسکرول به بالای صفحه می‌چسبد (position: sticky در CSS) -->
     <header class="site-header" id="header">
-      <!-- کانتینر داخلی هدر برای چیدمان منظم اجزا -->
       <div class="container header-inner">
-        <!-- لوگو + نام برند؛ کلیک روی آن به ابتدای صفحه می‌رود -->
         <a
           class="brand"
           href="#home"
           aria-label="صنایع اتصالات شیبا — صفحه نخست"
         >
-          <!-- کادر سفید دور لوگو -->
           <span class="brand-mark">
             <img
               src="assets/logo.png"
@@ -117,14 +79,11 @@
               height="80"
             />
           </span>
-          <!-- نام فارسی و انگلیسی برند کنار لوگو -->
           <span class="brand-text">
             <strong>صنایع اتصالات شیبا</strong>
             <small>SHIBA INDUSTRIAL FITTINGS</small>
           </span>
         </a>
-
-        <!-- منوی اصلی سایت؛ در موبایل به منوی تمام‌صفحه تبدیل می‌شود -->
         <nav class="nav" id="nav" aria-label="منوی اصلی">
           <a class="nav-link active" href="#home">خانه</a>
           <a class="nav-link" href="#products">محصولات</a>
@@ -134,10 +93,7 @@
           <a class="nav-link" href="#gallery">گالری</a>
           <a class="nav-link" href="#contact">تماس</a>
         </nav>
-
-        <!-- دکمه‌ی کاتالوگ و دکمه‌ی منوی موبایل در انتهای هدر -->
         <div class="header-actions">
-          <!-- دکمه‌ی دریافت کاتالوگ PDF -->
           <a
             class="btn btn-sm btn-gold"
             href="etesalat-shiba.pdf"
@@ -145,7 +101,6 @@
             rel="noopener"
             >دریافت کاتالوگ</a
           >
-          <!-- دکمه‌ی همبرگری؛ فقط در موبایل دیده می‌شود و main.js منو را باز/بسته می‌کند -->
           <button
             class="menu-toggle"
             type="button"
@@ -161,9 +116,9 @@
 
     <!-- محتوای اصلی صفحه -->
     <main id="main">
-      <!-- بخش هیرو: تصویر بزرگ بالای صفحه با عنوان و دکمه‌ها -->
+      <!--  تصویر بزرگ بالای صفحه با عنوان و دکمه‌ها -->
       <section class="hero" id="home">
-        <!-- لایه‌ی تصویر پس‌زمینه هیرو -->
+        <!--لایه‌ی تصویر پس‌زمینه  -->
         <div class="hero-bg" aria-hidden="true">
           <img
             src="assets/gallery-products.jpg"
@@ -173,29 +128,24 @@
             fetchpriority="high"
           />
         </div>
-        <!-- لایه‌ی گرادیان تیره روی تصویر تا متن خوانا شود -->
         <div class="hero-overlay" aria-hidden="true"></div>
 
         <div class="container hero-inner">
           <div class="hero-copy">
-            <!-- متن کوچک بالای عنوان -->
             <span class="eyebrow reveal"
               ><span class="eyebrow-line" aria-hidden="true"></span> از ۱۳۷۰ —
               ساخت ایران، کیفیت جهانی</span
             >
-            <!-- عنوان اصلی صفحه؛ style با متغیر --d تاخیر انیمیشن ظاهر شدن را تعیین می‌کند -->
             <h1 class="reveal" style="--d: 0.05s">
               دقت در هر اتصال،<br /><span class="text-gold"
                 >دوام برای یک عمر.</span
               >
             </h1>
-            <!-- پاراگراف معرفی -->
             <p class="hero-lead reveal" style="--d: 0.1s">
               صنایع اتصالات شیبا با تراشکاری دقیق و ماشین‌آلات تمام‌اتوماتیک،
               بیش از ۲۰۰ نوع قطعه‌ی آبرسانی و گازرسانی را با استانداردهای ملی و
               بین‌المللی تولید می‌کند.
             </p>
-            <!-- دکمه‌های اصلی هیرو -->
             <div class="hero-actions reveal" style="--d: 0.15s">
               <a class="btn btn-gold" href="#products">
                 مشاهده محصولات
@@ -223,7 +173,6 @@
                 >دریافت کاتالوگ</a
               >
             </div>
-            <!-- آمار کوتاه شرکت؛ اعداد با data-count توسط main.js شمرده می‌شوند -->
             <ul class="hero-stats reveal" style="--d: 0.2s">
               <li>
                 <strong data-count="35" data-suffix="+">۳۵+</strong
@@ -242,7 +191,7 @@
         </div>
       </section>
 
-      <!-- نوار متحرک افقی با متن‌های تکراری (تزئینی) -->
+      <!-- نوار متحرک افقی -->
       <div class="marquee" aria-hidden="true">
         <div class="marquee-track">
           <span>استاندارد UNE 53626 <span class="sep">***</span></span>
@@ -274,7 +223,7 @@
         </div>
       </div>
 
-      <!-- بخش محصولات منتخب؛ پس‌زمینه روشن -->
+      <!--بخش محصولات منتخب -->
       <section class="section section-light" id="products">
         <div class="container">
           <!-- سرتیتر بخش: برچسب کوچک + عنوان + توضیح -->
@@ -287,7 +236,7 @@
             </p>
           </header>
 
-          <!-- شبکه‌ی کارت‌های محصول -->
+          <!-- کارت‌های محصول -->
           <div class="product-grid">
             <!-- کارت محصول ۱ -->
             <article class="product-card reveal">
@@ -301,7 +250,6 @@
                     loading="lazy"
                     decoding="async"
                   />
-                  <!-- کد محصول روی گوشه‌ی تصویر -->
                   <span class="product-code">کد ۲۰۱۰</span>
                 </div>
                 <div class="product-body">
@@ -434,8 +382,6 @@
               </div>
             </article>
           </div>
-
-          <!-- دکمه‌ی دانلود کاتالوگ زیر شبکه‌ی محصولات -->
           <div class="section-foot reveal">
             <a
               class="btn btn-dark"
@@ -448,7 +394,7 @@
         </div>
       </section>
 
-      <!-- بخش دسته‌بندی محصولات؛ پس‌زمینه تیره -->
+      <!--بخش دسته‌بندی محصولات -->
       <section class="section section-dark" id="categories">
         <div class="container">
           <header class="section-head reveal">
@@ -459,8 +405,6 @@
               نیازهای پروژه شما را پوشش می‌دهد.
             </p>
           </header>
-
-          <!-- آیکون‌های دسته‌بندی محصولات (این تصاویر را خودت اضافه کرده‌ای) -->
           <div class="category-grid">
             <!-- کارت دسته‌بندی ۱: اتصالات شیلنگی -->
             <a
@@ -471,7 +415,6 @@
             >
               <span class="category-index">۰۱</span>
               <span class="category-icon" aria-hidden="true">
-                <!-- لوگوی شلنگ (ویرایش خودت) -->
                 <img
                   src="./assets/logo-of-mahsoolat/hose-svgrepo-com.svg"
                   alt="waterhose"
@@ -527,7 +470,7 @@
               <span class="category-arrow" aria-hidden="true">←</span>
             </a>
 
-            <!-- کارت دسته‌بندی ۴: اتصالات مهره‌ای -->
+            <!-- کارت دسته‌بندی ۴-->
             <a
               class="category-card reveal"
               style="--d: 0.15s"
@@ -537,7 +480,7 @@
             >
               <span class="category-index">۰۴</span>
               <span class="category-icon" aria-hidden="true">
-                <!-- لوگوی مهره (ویرایش خودت) -->
+                <!-- لوگوی مهره -->
                 <img
                   src="./assets/logo-of-mahsoolat/nut.svg"
                   alt="nut"
@@ -558,7 +501,6 @@
             >
               <span class="category-index">۰۵</span>
               <span class="category-icon" aria-hidden="true">
-                <!-- تصویر شیر (ویرایش خودت) -->
                 <img
                   src="./assets/logo-of-mahsoolat/tap-faucet.png"
                   alt="tap-faucet"
@@ -570,7 +512,7 @@
               <span class="category-arrow" aria-hidden="true">←</span>
             </a>
 
-            <!-- کارت دسته‌بندی ۶: پوسته و دسته شیر -->
+            <!-- کارت دسته‌بندی6 پوسته و دسته شیر -->
             <a
               class="category-card reveal"
               style="--d: 0.05s"
@@ -580,7 +522,6 @@
             >
               <span class="category-index">۰۶</span>
               <span class="category-icon" aria-hidden="true">
-                <!-- لوگوی قبض آب (ویرایش خودت) -->
                 <img
                   src="./assets/logo-of-mahsoolat/water-bill.svg"
                   alt="عکس شیر"
@@ -592,7 +533,7 @@
               <span class="category-arrow" aria-hidden="true">←</span>
             </a>
 
-            <!-- کارت دسته‌بندی ۷: یونیورسال و لوازم جانبی -->
+            <!-- کارت دسته‌بندی7  -->
             <a
               class="category-card reveal"
               style="--d: 0.1s"
@@ -602,7 +543,7 @@
             >
               <span class="category-index">۰۷</span>
               <span class="category-icon" aria-hidden="true">
-                <!-- لوگوی دوش (ویرایش خودت) -->
+                <!--  لوگوی دوش  -->
                 <img
                   src="./assets/logo-of-mahsoolat/water.svg"
                   alt="دوش حمام"
@@ -617,7 +558,7 @@
         </div>
       </section>
 
-      <!-- بخش درباره ما؛ پس‌زمینه کرم -->
+      <!-- بخش درباره ما -->
       <section class="section section-cream" id="about">
         <div class="container about-grid">
           <div class="about-copy reveal">
@@ -685,7 +626,6 @@
                 decoding="async"
               />
             </figure>
-            <!-- نشان سال‌های تجربه -->
             <div class="experience-badge">
               <strong>۳۵+</strong>
               <span>سال تجربه</span>
@@ -693,8 +633,6 @@
           </div>
         </div>
       </section>
-
-      <!-- بخش کیفیت و استاندارد؛ پس‌زمینه تیره -->
       <section class="section section-dark quality" id="quality">
         <div class="container">
           <header class="section-head reveal">
@@ -705,13 +643,10 @@
               تا اتصالی مطمئن و ماندگار به دست شما برسد.
             </p>
           </header>
-
-          <!-- آیکون‌های بخش کیفیت (این تصاویر را خودت اضافه کرده‌ای) -->
           <div class="quality-grid">
             <!-- کارت ۱: ماشین‌آلات -->
             <article class="quality-card reveal">
               <span class="quality-icon" aria-hidden="true">
-                <!-- لوگوی ربات صنعتی (ویرایش خودت) -->
                 <img
                   src="./assets/logo-of-keyfiat/industrial-robot.svg"
                   alt="machin"
@@ -724,11 +659,8 @@
                 دستیابی به تلورانس‌های دقیق.
               </p>
             </article>
-
-            <!-- کارت ۲: مواد اولیه -->
             <article class="quality-card reveal" style="--d: 0.05s">
               <span class="quality-icon" aria-hidden="true">
-                <!-- لوگوی مواد اولیه (ویرایش خودت) -->
                 <img
                   src="./assets/logo-of-keyfiat/materyal.svg"
                   alt="materyal"
@@ -740,8 +672,6 @@
                 سلامت.
               </p>
             </article>
-
-            <!-- کارت ۳: کنترل کیفیت (آیکون SVG داخلی) -->
             <article class="quality-card reveal" style="--d: 0.1s">
               <span class="quality-icon" aria-hidden="true">
               <img src="./assets/logo-of-keyfiat/iran-standard-logo-png_seeklogo-358037.png" alt="standard" class="logo">
@@ -753,8 +683,6 @@
               </p>
             </article>
           </div>
-
-          <!-- نشان‌های استاندارد و نقل‌قول پایانی بخش -->
           <div class="standards reveal">
             <div class="standard-badge">
               <strong>UNE 53626</strong>
@@ -774,8 +702,6 @@
           </div>
         </div>
       </section>
-
-      <!-- بخش گالری تصاویر؛ پس‌زمینه روشن -->
       <section class="section section-light" id="gallery">
         <div class="container">
           <header class="section-head reveal">
@@ -786,10 +712,7 @@
               تصاویر.
             </p>
           </header>
-
-          <!-- شبکه‌ی تصاویر گالری؛ هر تصویر یک دکمه است که لایت‌باکس را باز می‌کند -->
           <div class="gallery-grid">
-            <!-- تصویر گالری ۱؛ data-full آدرس تصویر بزرگ و data-caption توضیح آن است -->
             <button
               class="gallery-item reveal"
               type="button"
@@ -898,8 +821,6 @@
           </div>
         </div>
       </section>
-
-      <!-- بخش کاتالوگ؛ نوار طلایی با دکمه‌ی دانلود -->
       <section class="section catalog-band">
         <div class="container catalog-inner">
           <div class="catalog-copy reveal">
@@ -910,7 +831,6 @@
               در کاتالوگ رسمی شیبا ببینید.
             </p>
             <div class="catalog-actions">
-              <!-- دکمه‌ی دانلود PDF همراه با آیکون دانلود -->
               <a
                 class="btn btn-dark"
                 href="./etesalat-shiba.pdf"
@@ -941,8 +861,6 @@
               >
             </div>
           </div>
-
-          <!-- طرح گرافیکی جلد کاتالوگ (فقط تزئینی) -->
           <a
             href="./etesalat-shiba.pdf"
             target="_blank"
@@ -962,8 +880,6 @@
           </a>
         </div>
       </section>
-
-      <!-- بخش تماس با ما؛ پس‌زمینه کرم -->
       <section class="section section-cream" id="contact">
         <div class="container">
           <header class="section-head reveal">
@@ -974,10 +890,7 @@
               همکاران ما در تماس باشید.
             </p>
           </header>
-
-          <!-- شبکه‌ی کارت‌های تماس -->
           <div class="contact-grid">
-            <!-- کارت دفتر مرکزی + لینک مسیریابی گوگل مپ -->
             <article class="contact-card reveal">
               <span class="contact-icon" aria-hidden="true">
                 <svg
@@ -1003,8 +916,6 @@
                 >
               </div>
             </article>
-
-            <!-- کارت کارخانه + لینک مسیریابی -->
             <article class="contact-card reveal" style="--d: 0.05s">
               <span class="contact-icon" aria-hidden="true">
                 <svg
@@ -1030,8 +941,6 @@
                 >
               </div>
             </article>
-
-            <!-- کارت تلفن‌ها و ایمیل؛ dir="ltr" اعداد را درست نمایش می‌دهد -->
             <article class="contact-card reveal">
               <span class="contact-icon" aria-hidden="true">
                 <svg
@@ -1059,8 +968,6 @@
                 >
               </div>
             </article>
-
-            <!-- کارت تلگرام -->
             <article class="contact-card reveal" style="--d: 0.05s">
               <span class="contact-icon" aria-hidden="true">
                 <svg
@@ -1092,10 +999,7 @@
         </div>
       </section>
     </main>
-
-    <!-- دکمه‌های شناور تماس سریع؛ همیشه پایین صفحه می‌مانند -->
     <div class="fab" aria-label="تماس سریع">
-      <!-- دکمه‌ی طلایی تماس تلفنی -->
       <a class="gold" href="tel:+982136624670" aria-label="تماس تلفنی با شیبا">
         <svg
           viewBox="0 0 24 24"
@@ -1113,7 +1017,6 @@
           />
         </svg>
       </a>
-      <!-- دکمه‌ی تلگرام -->
       <a
         href="https://t.me/SHIBAIndustrial"
         target="_blank"
@@ -1137,7 +1040,6 @@
       </a>
     </div>
 
-    <!-- فوتر سایت -->
     <footer class="footer">
       <div class="container footer-grid">
         <!-- ستون لوگو و معرفی کوتاه -->
@@ -1157,7 +1059,6 @@
           </p>
         </div>
 
-        <!-- ستون دسترسی سریع به بخش‌های صفحه -->
         <nav class="footer-links" aria-label="پیوندهای سریع">
           <h3>دسترسی سریع</h3>
           <a href="#products">محصولات</a>
@@ -1168,7 +1069,7 @@
           <a href="#contact">تماس با ما</a>
         </nav>
 
-        <!-- ستون اطلاعات تماس -->
+        
         <div class="footer-contact">
           <h3>ارتباط</h3>
           <p><a href="tel:+982136624670" dir="ltr">۰۲۱-۳۶۶۲۴۶۷۰</a></p>
@@ -1187,7 +1088,7 @@
         </div>
       </div>
 
-      <!-- خط پایانی فوتر: حق نشر و دکمه‌ی بازگشت به بالا -->
+      
       <div class="container footer-bottom">
         <p class="my-name">
           © ۱۴۰۵ صنایع اتصالات شیبا — تمامی حقوق محفوظ است. <br />
@@ -1199,12 +1100,8 @@
         <a class="back-top" href="#home" aria-label="بازگشت به بالای صفحه">↑</a>
       </div>
     </footer>
-
-    <!-- مودال (پنجره) نمایش بزرگ تصاویر گالری؛ main.js آن را باز و بسته می‌کند -->
     <dialog class="lightbox" id="lightbox" aria-label="نمایش تصویر گالری">
-      <!-- دکمه‌ی بستن مودال -->
       <button class="lb-close" type="button" aria-label="بستن">×</button>
-      <!-- دکمه‌ی تصویر قبلی -->
       <button
         class="lb-nav lb-prev"
         type="button"
@@ -1214,7 +1111,6 @@
         ›
       </button>
       <figure>
-        <!-- تصویر بزرگ؛ src آن با جاوااسکریپت عوض می‌شود -->
         <img
           id="lb-img"
           src="assets/gallery-production.jpg"
@@ -1222,10 +1118,8 @@
           width="1100"
           height="734"
         />
-        <!-- توضیح تصویر؛ متن آن با جاوااسکریپت عوض می‌شود -->
         <figcaption id="lb-caption"></figcaption>
       </figure>
-      <!-- دکمه‌ی تصویر بعدی -->
       <button
         class="lb-nav lb-next"
         type="button"
